@@ -742,8 +742,8 @@ export default function PatientsPage() {
 
       {/* NEW PATIENT REGISTRATION MODAL WITH PASSWORD & ACCOUNT CREATION */}
       {showRegisterModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-lightblue-200 my-8 text-slate-800">
+        <div className="fixed inset-0 z-[100] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-lightblue-200 my-auto text-slate-800">
             <div className="flex items-center justify-between pb-3 border-b border-lightblue-100">
               <div className="flex items-center space-x-2">
                 <div className="w-9 h-9 rounded-xl bg-lightblue-100 text-lightblue-700 flex items-center justify-center font-bold">
@@ -1013,8 +1013,8 @@ export default function PatientsPage() {
 
       {/* POST-REGISTRATION SUCCESS MODAL: PROMPT WITH GENERATED CREDENTIALS & LOGIN OPTION */}
       {newlyRegisteredAccount && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-lightblue-200 text-center animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-[100] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-lightblue-200 text-center animate-in fade-in zoom-in-95 duration-200">
             <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
               <CheckCircle2 className="w-7 h-7" />
             </div>

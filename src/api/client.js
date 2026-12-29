@@ -115,6 +115,19 @@ export async function deleteAppointment(id) {
 }
 
 /**
+ * User registration service call
+ * @param {{ name: string, email: string, password: string, role?: string, department?: string }} payload
+ */
+export async function registerUser(payload) {
+  const response = await apiClient.post('/auth/register', payload);
+  if (response.data?.token) {
+    sessionStorage.setItem('medicore_auth_token', response.data.token);
+    sessionStorage.setItem('medicore_user', JSON.stringify(response.data.user));
+  }
+  return response;
+}
+
+/**
  * User login service call
  * @param {{ email: string, password: string, role?: string }} credentials
  */
@@ -131,6 +144,7 @@ export async function loginUser(credentials) {
  * Clear user authentication session
  */
 export function logoutUser() {
+  apiClient.post('/auth/logout').catch(() => {});
   sessionStorage.removeItem('medicore_auth_token');
   sessionStorage.removeItem('medicore_user');
 }

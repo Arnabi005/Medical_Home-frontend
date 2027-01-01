@@ -7,6 +7,7 @@ import LoginPage from './pages/LoginPage';
 import PatientsPage from './pages/PatientsPage';
 import AppointmentsPage from './pages/AppointmentsPage';
 import DepartmentsPage from './pages/DepartmentsPage';
+import StaffManagementPage from './pages/StaffManagementPage';
 import ModulePlaceholder from './pages/ModulePlaceholder';
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
               }
             />
             <Route path="departments" element={<DepartmentsPage />} />
+            <Route path="staff" element={<StaffManagementPage />} />
             <Route
               path="queue"
               element={

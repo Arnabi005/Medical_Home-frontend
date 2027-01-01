@@ -1,37 +1,30 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import {
-  Users,
-  UserPlus,
-  Search,
-  Filter,
-  Phone,
-  Mail,
-  Calendar,
-  AlertTriangle,
-  HeartPulse,
   Activity,
-  CheckCircle2,
-  Clock,
-  ShieldCheck,
-  Stethoscope,
-  X,
-  Plus,
+  AlertCircle,
+  AlertTriangle,
   ArrowRight,
-  User,
-  MapPin,
-  Lock,
+  Calendar,
+  CheckCircle2,
   Eye,
   EyeOff,
   KeyRound,
-  Trash2,
-  Sparkles,
   LogIn,
-  AlertCircle,
-  FileText,
+  Mail,
+  MapPin,
+  Phone,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Stethoscope,
+  Trash2,
+  UserPlus,
+  Users,
+  X
 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { deletePatient, fetchPatients, registerPatient } from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import { fetchPatients, registerPatient, deletePatient } from '../api/client';
 
 export default function PatientsPage() {
   const navigate = useNavigate();
@@ -76,7 +69,7 @@ export default function PatientsPage() {
     allergies: '',
     chronicConditions: '',
     department: 'Cardiology',
-    assignedDoctor: 'Dr. Sarah Jenkins, MD',
+    assignedDoctor: 'Doyel Dey',
   });
 
   const isPatientUser = user?.role === 'PATIENT';
@@ -191,7 +184,7 @@ export default function PatientsPage() {
         allergies: '',
         chronicConditions: '',
         department: 'Cardiology',
-        assignedDoctor: 'Dr. Sarah Jenkins, MD',
+        assignedDoctor: 'Doyel Dey',
       });
 
       loadPatients();
@@ -255,7 +248,7 @@ export default function PatientsPage() {
 
   return (
     <div className="space-y-6">
-      
+
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-lightblue-200">
         <div>
@@ -305,9 +298,8 @@ export default function PatientsPage() {
       {isAuthenticated ? (
         <div className="p-3.5 rounded-xl bg-white border border-lightblue-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs shadow-xs">
           <div className="flex items-center space-x-2">
-            <span className={`w-2 h-2 rounded-full ${
-              isAdmin ? 'bg-neonrose-500' : isDoctor ? 'bg-lightblue-500' : isReceptionist ? 'bg-sky-500' : 'bg-teal-500'
-            }`}></span>
+            <span className={`w-2 h-2 rounded-full ${isAdmin ? 'bg-neonrose-500' : isDoctor ? 'bg-lightblue-500' : isReceptionist ? 'bg-sky-500' : 'bg-teal-500'
+              }`}></span>
             <span className="text-slate-600">
               Signed in as <strong className="text-slate-900">{user.name}</strong> ({user.role})
             </span>
@@ -391,11 +383,10 @@ export default function PatientsPage() {
       {/* Status Alert Notification */}
       {statusMessage && (
         <div
-          className={`p-3.5 rounded-xl flex items-center justify-between text-xs sm:text-sm ${
-            statusMessage.type === 'success'
-              ? 'bg-lightblue-50 text-lightblue-900 border border-lightblue-300'
-              : 'bg-neonrose-50 text-neonrose-900 border border-neonrose-300'
-          }`}
+          className={`p-3.5 rounded-xl flex items-center justify-between text-xs sm:text-sm ${statusMessage.type === 'success'
+            ? 'bg-lightblue-50 text-lightblue-900 border border-lightblue-300'
+            : 'bg-neonrose-50 text-neonrose-900 border border-neonrose-300'
+            }`}
         >
           <div className="flex items-center space-x-2">
             {statusMessage.type === 'success' ? (
@@ -451,11 +442,10 @@ export default function PatientsPage() {
               <button
                 type="button"
                 onClick={() => setDoctorOnlyFilter(!doctorOnlyFilter)}
-                className={`w-full px-3 py-2 rounded-xl text-xs font-semibold border flex items-center justify-center transition-all ${
-                  doctorOnlyFilter
-                    ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-                    : 'bg-white text-slate-700 border-lightblue-200 hover:bg-lightblue-50'
-                }`}
+                className={`w-full px-3 py-2 rounded-xl text-xs font-semibold border flex items-center justify-center transition-all ${doctorOnlyFilter
+                  ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                  : 'bg-white text-slate-700 border-lightblue-200 hover:bg-lightblue-50'
+                  }`}
                 style={doctorOnlyFilter ? { backgroundColor: '#0284c7', color: '#ffffff' } : {}}
               >
                 <Stethoscope className="w-3.5 h-3.5 mr-1.5 text-lightblue-600" />
@@ -770,7 +760,7 @@ export default function PatientsPage() {
             )}
 
             <form onSubmit={handleRegisterSubmit} className="mt-4 space-y-3.5 text-xs sm:text-sm">
-              
+
               {/* Personal Details */}
               <div className="grid grid-cols-2 gap-3">
                 <div>

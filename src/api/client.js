@@ -115,6 +115,25 @@ export async function deleteAppointment(id) {
 }
 
 /**
+ * Admin Staff Management API calls (requires ADMIN JWT)
+ */
+export async function fetchStaff(params = {}) {
+  return apiClient.get('/staff', { params });
+}
+
+export async function createStaffMember(staffData) {
+  return apiClient.post('/staff', staffData);
+}
+
+export async function updateStaffMember(id, updates) {
+  return apiClient.patch(`/staff/${id}`, updates);
+}
+
+export async function deleteStaffMember(id) {
+  return apiClient.delete(`/staff/${id}`);
+}
+
+/**
  * User registration service call
  * @param {{ name: string, email: string, password: string, role?: string, department?: string }} payload
  */

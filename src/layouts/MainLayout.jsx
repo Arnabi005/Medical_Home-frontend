@@ -263,7 +263,17 @@ export default function MainLayout() {
                       </div>
 
                       {/* Quick Profile/Portal Links */}
-                      <div className="px-2 py-1">
+                      <div className="px-2 py-1 space-y-0.5">
+                        {user.role === 'ADMIN' && (
+                          <Link
+                            to="/staff"
+                            onClick={() => setUserMenuOpen(false)}
+                            className="flex items-center w-full px-3 py-2 text-xs font-bold text-neonrose-700 hover:bg-neonrose-50 rounded-xl transition-colors"
+                          >
+                            <ShieldCheck className="w-3.5 h-3.5 mr-2 text-neonrose-600" />
+                            <span>Staff Management (Add Staff)</span>
+                          </Link>
+                        )}
                         <Link
                           to={user.role === 'PATIENT' ? '/patients' : '/appointments'}
                           onClick={() => setUserMenuOpen(false)}

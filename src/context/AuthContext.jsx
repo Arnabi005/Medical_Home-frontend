@@ -25,12 +25,12 @@ export function AuthProvider({ children }) {
 
   const login = async (credentials) => {
     const response = await apiLoginUser(credentials);
-    const userData = response.data?.user || {
-      email: credentials.email,
-      role: credentials.role || 'PATIENT',
-      name: credentials.email.split('@')[0],
-    };
-    const sessionToken = response.data?.token || `token_${Date.now()}`;
+    const userData = response?.data?.user;
+    const sessionToken = response?.data?.token;
+
+    if (!userData || !sessionToken) {
+      throw new Error('Authentication failed: Invalid server response.');
+    }
 
     setUser(userData);
     setToken(sessionToken);

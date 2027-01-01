@@ -139,20 +139,15 @@ export default function LoginPage() {
         navigate('/');
       }, 900);
     } catch (err) {
-      console.error('Login error:', err);
-      // Fallback if network offline
-      const fallbackUser = {
-        email: formData.email,
-        role: formData.role,
-        name: formData.email.split('@')[0],
-      };
-      sessionStorage.setItem('medicore_auth_token', `demo_token_${Date.now()}`);
-      sessionStorage.setItem('medicore_user', JSON.stringify(fallbackUser));
+      console.error('Login failed:', err);
+      // Security: NEVER fall back to client-side login on authentication or network failure
+      sessionStorage.removeItem('medicore_auth_token');
+      sessionStorage.removeItem('medicore_user');
       window.dispatchEvent(new Event('medicore-auth-change'));
-      setSuccessUser(fallbackUser);
-      setTimeout(() => {
-        navigate('/');
-      }, 900);
+      setSuccessUser(null);
+      setErrorMessage(
+        err?.message || 'Authentication failed. Please check your email, password, and selected role.'
+      );
     } finally {
       setLoading(false);
     }
